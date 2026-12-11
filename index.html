@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POLYNOMIAL FISHING ADVENTURE: PETUALANGAN MEMANCING SUKU BANYAK!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--o:#ffa726;--t:#1ec8e0;--c:#fffbe6;--r:#ef5350;--ink:#12365c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Fredoka,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 85% 6%,#fff7b0 0 40px,#ffe36e 41px 62px,transparent 64px),linear-gradient(#ffd6a5,#bdeeff 22%,#3cb4ea 60%,#0b4a9c);background-attachment:fixed}
+h1,h2,h3,.bt{font-family:'Baloo 2',cursive;margin:.2em 0}
+.s{display:none;max-width:760px;margin:auto;padding:14px 14px 40px}.s.on{display:block;animation:pop .4s}@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.logo{text-align:center;margin:8px 0}
+.logo h1{font-size:clamp(30px,9vw,58px);line-height:.95;color:var(--o);-webkit-text-stroke:4px #9a4a08;paint-order:stroke fill;text-shadow:0 5px 0 #9a4a08,0 10px 14px #0003}
+.logo h1 span{color:var(--t);-webkit-text-stroke-color:#0a5f78;text-shadow:0 5px 0 #0a5f78,0 10px 14px #0003}
+.logo p{font-weight:600;margin:14px 0 0;background:#fffc;display:inline-block;padding:4px 16px;border-radius:20px}
+.card{background:var(--c) repeating-conic-gradient(#fff0b8 0 25%,transparent 0 50%) 0 0/30px 30px;border:5px solid #fff;border-radius:24px;padding:16px;box-shadow:0 7px 0 #0003;margin:12px 0}
+.btn{display:block;width:100%;font:700 21px 'Baloo 2';border:0;border-radius:20px;padding:12px;margin:12px 0;color:#fff;background:var(--t);box-shadow:0 6px 0 #0a7f91,0 12px 14px #0002;cursor:pointer;text-shadow:0 2px 0 #0003;transition:transform .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #0a7f91}.btn.o{background:var(--o);box-shadow:0 6px 0 #c77700,0 12px 14px #0002}.btn.r{background:var(--r);box-shadow:0 6px 0 #a02a28,0 12px 14px #0002}.btn.sm{display:inline-block;width:auto;padding:6px 18px;font-size:16px;margin:8px 6px 0 0}
+.btn.dim{filter:grayscale(.8);opacity:.7}
+.boatbox{text-align:center;animation:bob 3.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px) rotate(1.8deg)}}
+.waves{height:34px;margin:-26px -14px 6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='34'%3E%3Cpath d='M0 14Q20 0 40 14T80 14V34H0Z' fill='%23ffffff' fill-opacity='.7'/%3E%3C/svg%3E") 0 0/80px 34px repeat-x;animation:wv 4s linear infinite}@keyframes wv{to{background-position:80px 0}}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:6px 2px}.tabs button{flex:none;width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:var(--t);color:#fff;font:700 19px 'Baloo 2';cursor:pointer;box-shadow:0 4px 0 #0a7f91}.tabs button.on{background:var(--o);box-shadow:0 4px 0 #c77700;transform:scale(1.15)}
+table{border-collapse:collapse;margin:8px auto}td,th{border:2px solid var(--t);padding:4px 12px;text-align:center;background:#fff}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:6px;font:700 17px 'Baloo 2';background:#fff;border-radius:18px;padding:6px 12px;border:4px solid var(--o);box-shadow:0 4px 0 #c77700}
+.board{background:linear-gradient(#2f8a39,#25702e);color:#fff;border:8px solid #a0642c;outline:3px solid #6d3f14;border-radius:14px;padding:12px;margin:12px 0;font-size:18px;min-height:96px;text-align:center;box-shadow:inset 0 0 22px #0006,0 6px 0 #0004}
+.board small{display:block;color:#c8f7c5;font-size:13px;margin-bottom:4px}
+#sea{position:relative;height:470px;border-radius:24px;border:5px solid #fff;overflow:hidden;background:linear-gradient(#8fe3ff 0,#27a6ea 35%,#1565c0 75%,#0a3d8f);box-shadow:0 7px 0 #0003}
+.wave{position:absolute;left:0;right:0;top:0;height:20px;z-index:4;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='20'%3E%3Cpath d='M0 0H60V8Q45 18 30 8T0 8Z' fill='%23fff' fill-opacity='.75'/%3E%3C/svg%3E") 0 0/60px 20px repeat-x;animation:wv2 3s linear infinite}@keyframes wv2{to{background-position:60px 0}}
+.ray{position:absolute;top:0;width:50px;height:100%;background:linear-gradient(#fff7,transparent 80%);transform:skewX(-18deg);animation:ray 5s ease-in-out infinite alternate}@keyframes ray{from{opacity:.15}to{opacity:.8}}
+.bub{position:absolute;bottom:-20px;border-radius:50%;border:2px solid #fffa;background:#fff3;animation:rise linear infinite}@keyframes rise{to{transform:translateY(-520px) translateX(14px)}}
+#decor{position:absolute;left:0;bottom:0;width:100%;height:84px;z-index:1;pointer-events:none}
+.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+#boat{position:absolute;left:4px;top:-4px;z-index:5;animation:bob 3s ease-in-out infinite}
+#line{position:absolute;height:3px;background:#fff;box-shadow:0 0 6px #fff;transform-origin:0 50%;z-index:3;width:0;transition:width .5s;border-radius:3px}
+.lane{position:absolute;left:0;right:0;height:76px;z-index:2}
+.fish{position:absolute;left:0;top:0;width:140px;cursor:pointer;animation:sw2 var(--t2) ease-in-out infinite alternate;filter:drop-shadow(0 4px 3px #0003)}
+@keyframes sw2{to{transform:translateX(var(--d))}}
+.fish svg{width:54px;display:block;margin:0 auto;animation:fl calc(var(--t2)*2) steps(1) infinite,bobf 1.6s ease-in-out infinite alternate}@keyframes fl{50%{transform:scaleX(-1)}}@keyframes bobf{to{margin-top:5px}}
+.tail{transform-box:fill-box;transform-origin:100% 50%;animation:wag .45s ease-in-out infinite alternate}@keyframes wag{to{transform:rotate(18deg)}}
+.tw{animation:tw 1.4s infinite}@keyframes tw{50%{opacity:.2}}
+.pl{background:#fff;border:3px solid var(--o);border-radius:14px;font-size:12px;line-height:1.15;padding:3px 6px;text-align:center;min-height:34px;display:flex;align-items:center;gap:5px;justify-content:center;font-weight:600;box-shadow:0 3px 0 #c77700}
+.pl b{background:var(--o);color:#fff;border-radius:50%;min-width:20px;height:20px;line-height:20px;font-family:'Baloo 2'}
+.fish.gone{animation:none;opacity:0;transform:translateY(-330px) rotate(-20deg) scale(.6);transition:1s}.fish.x{filter:grayscale(1);opacity:.35;pointer-events:none}
+.sheet{position:fixed;inset:0;background:#06265ccc;display:none;align-items:center;justify-content:center;padding:18px;z-index:9;overflow:auto}.sheet.on{display:flex}
+.sheet .card{max-width:440px;text-align:center;animation:pop .35s}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{border:3px solid #fff;background:var(--t);color:#fff;border-radius:14px;padding:4px 12px;font:600 16px Fredoka;box-shadow:0 3px 0 #0a7f91}.chips button.on{background:var(--o);box-shadow:0 3px 0 #c77700}
+.bowl{cursor:pointer;user-select:none;display:inline-block;width:130px}.bowl.st{animation:stir .3s}@keyframes stir{50%{transform:rotate(12deg) scale(1.12)}}
+.prog{height:18px;background:#fff;border:3px solid var(--o);border-radius:12px;overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ffb300 0 10px,#ffd54f 10px 20px);transition:.2s}
+.book{position:relative;background:#fff;border:4px solid #d9b382;border-radius:16px;padding:12px 10px 12px 40px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;box-shadow:0 5px 0 #0002}
+.book:before{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:18px;background:repeating-linear-gradient(#ffc107 0 16px,transparent 16px 40px);border-radius:9px}
+.st{text-align:center;font-size:11px;background:#dff4ff;border-radius:14px;padding:6px 2px}.st svg{width:60px}.st.lock svg{filter:brightness(0) opacity(.18)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:#12365c;color:#fff;padding:10px 20px;border-radius:20px;font-weight:600;transition:.3s;z-index:20}#toast.on{transform:translateX(-50%)}
+.lft{font-size:13px;text-align:center;margin-top:14px;color:#fff}
+</style></head><body>
+
+<div class="s on" id="home">
+ <div class="logo"><h1>POLYNOMIAL<br><span>FISHING</span><br>ADVENTURE</h1><p>Petualangan Memancing Suku Banyak!</p></div>
+ <div class="boatbox" id="hb"></div><div class="waves"></div>
+ <button class="btn" onclick="go('tujuan')">Tujuan Pembelajaran</button>
+ <button class="btn" onclick="go('materi');tab(0)">Buku Panduan Kapten</button>
+ <button class="btn o" onclick="go('bengkel')">Mulai Melaut!</button>
+ <button class="btn r" onclick="go('koleksi');drawBook()">Buku Koleksi Ikan</button>
+ <button class="btn sm" id="mus" onclick="toggleMusic()">Musik: Mati</button>
+ <div class="lft">Matematika Kelas XII &bull; Polinomial (Suku Banyak)</div>
+</div>
+
+<div class="s" id="tujuan"><div class="card"><h2>Tujuan Pembelajaran</h2><ul>
+<li>Memahami pengertian, bentuk umum, koefisien, konstanta, dan derajat suku banyak.</li>
+<li>Menentukan nilai suku banyak dengan substitusi biasa dan skema Horner.</li>
+<li>Memahami kesamaan dua suku banyak dan menentukan koefisien yang belum diketahui.</li>
+<li>Melakukan penjumlahan, pengurangan, dan perkalian suku banyak.</li>
+<li>Menentukan hasil bagi dan sisa pembagian dengan cara bersusun dan skema Horner.</li>
+<li>Menggunakan Teorema Sisa tanpa pembagian langsung.</li>
+<li>Menggunakan Teorema Faktor untuk mencari faktor linear.</li>
+<li>Menentukan akar-akar persamaan suku banyak dan memakai hubungan akar (Vieta).</li></ul>
+<button class="btn" onclick="go('home')">&lsaquo; Kembali ke Dermaga</button></div></div>
+
+<div class="s" id="materi"><div class="card"><h2>Buku Panduan Kapten</h2><div class="tabs" id="tabs"></div><div id="mc"></div></div>
+<button class="btn o" onclick="go('bengkel')">Siap Melaut!</button><button class="btn" onclick="go('home')">&lsaquo; Dermaga</button></div>
+
+<div class="s" id="bengkel"><div class="card"><h2>Bengkel Kapten</h2>
+<p>Koin: <b id="bc">10</b> &nbsp; Umpan: <b id="bb">0</b> &nbsp; Joran Emas: <b id="bj">0</b></p>
+<p><b>1. Aduk umpan</b> (3 koin) &mdash; ketuk mangkuk 6 kali. Umpan membuat 2 ikan salah kabur.</p>
+<div style="text-align:center"><span class="bowl" id="bowl" onclick="stir()"><svg viewBox="0 0 120 100"><ellipse cx="60" cy="40" rx="48" ry="16" fill="#26a69a"/><path d="M12 40q4 52 48 52t48-52z" fill="#4db6ac"/><ellipse cx="60" cy="40" rx="42" ry="12" fill="#5d3a1a"/><circle cx="40" cy="38" r="3" fill="#ffd54f"/><circle cx="72" cy="42" r="3" fill="#ffd54f"/><circle cx="58" cy="36" r="3" fill="#ffd54f"/><path d="M60 40 84 6" stroke="#ff8f00" stroke-width="9" stroke-linecap="round"/><ellipse cx="60" cy="40" rx="12" ry="6" fill="#efe3c8"/></svg></span></div><div class="prog"><i id="pb"></i></div>
+<p><b>2. Rakit joran emas</b> (5 koin) &mdash; ketuk berurutan: batang, roda, kail. Joran emas menambah 1 nyawa di bab berikutnya.</p>
+<div id="rod" style="text-align:center"></div>
+<p><b>3. Pilih bab:</b></p><div class="chips" id="chap"></div>
+<button class="btn o" onclick="startGame()">Berlayar!</button><button class="btn" onclick="go('home')">&lsaquo; Dermaga</button></div></div>
+
+<div class="s" id="game">
+ <div class="hud"><span id="hh"></span><span id="hc"></span><span id="hs"></span><span id="hb2"></span><span id="hq"></span></div>
+ <div class="board" id="board"></div>
+ <div id="sea"><div class="wave"></div><div id="boat"></div><div id="line"></div>
+ <svg id="decor" viewBox="0 0 400 84" preserveAspectRatio="none"><path d="M0 50Q80 36 160 52T320 46T400 54V84H0Z" fill="#e8c882"/><g class="sw"><path d="M30 84q-10-30 0-60 4 30 8 60" fill="#43a047"/></g><g class="sw" style="animation-delay:-1s"><path d="M46 84q-4-40 8-56 0 30-2 56" fill="#66bb6a"/></g><circle cx="130" cy="64" r="11" fill="#f06292"/><circle cx="144" cy="58" r="9" fill="#ff80ab"/><circle cx="118" cy="58" r="8" fill="#ec407a"/><g class="sw" style="animation-delay:-2s"><path d="M250 84q-12-34 2-64 2 32 8 64" fill="#2e9c4f"/></g><path d="M300 84v-26m0 8-12-14m12 4 12-16" stroke="#ff7043" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M360 84q-8-34 6-52 0 28 4 52" fill="#43a047" class="sw"/></svg></div>
+ <button class="btn sm" id="bait" onclick="useBait()">Pakai Umpan</button>
+ <button class="btn r sm" onclick="if(confirm('Kembali ke dermaga?'))go('home')">Keluar</button>
+</div>
+
+<div class="s" id="koleksi"><div class="card"><h2>Buku Koleksi Ikan</h2><p id="kc"></p><div class="book" id="book"></div></div><button class="btn" onclick="go('home')">&lsaquo; Dermaga</button></div>
+
+<div class="sheet" id="sheet"><div class="card" id="sc"></div></div><div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(n){document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id==n));scrollTo(0,0);if(n=='bengkel')bk()}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+/* ---- ikon & gambar ---- */
+const IC={heart:'<path d="M12 21s-8-5.500-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.500-8 11-8 11z" fill="#ef5350" stroke="#b71c1c" stroke-width="1.500"/>',
+coin:'<circle cx="12" cy="12" r="10" fill="#ffca28" stroke="#e09100" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#e09100" stroke-width="1.500"/>',
+fish:'<path d="M2 12q6-8 13-4l5-4v16l-5-4q-7 4-13-4z" fill="#26c6da" stroke="#0a7f91" stroke-width="1.500"/><circle cx="7" cy="11" r="1.500" fill="#fff"/>',
+bait:'<path d="M3 16q3-9 6-3t6-3 6 3" stroke="#e57373" stroke-width="4.500" fill="none" stroke-linecap="round"/>',
+star:'<path d="M12 2l3 7 7 .6-5.300 4.700 1.700 7.200L12 17.600 5.600 21.500l1.700-7.200L2 9.600 9 9z" fill="#ffc107" stroke="#e09100" stroke-width="1.200"/>'};
+const ic=(n,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" style="vertical-align:-4px">${IC[n]}</svg>`;
+const names=["Bubu Koefisien","Pipo Derajat","Momo Konstanta","Lulu Substitusi","Kiki Horner","Nana Kesamaan","Dodo Tambah","Fifi Kali","Tutu Bersusun","Gigi Horner","Roro Sisa","Zizi Hasil Bagi","Sasa Sisa","Wawa Teorema","Juju Faktor","Hani Faktor","Vivi Akar","Vero Vieta","Cici Cacah","Pupu Pangkat","Mimi Utama","Lala Lipat","Kuku Kurang","Titi Tuntas","Sisi Susun","Bobo Bagi","Rara Rasional"];
+function fish(h,i=0){const b=`hsl(${h},90%,64%)`,d=`hsl(${h},80%,48%)`,t=i%3;
+ const eye='<circle cx="72" cy="31" r="11" fill="#fff"/><circle cx="74" cy="32" r="6.500" fill="#2a1a1a"/><circle cx="76" cy="29" r="2.600" fill="#fff"/><circle cx="71" cy="35" r="1.300" fill="#fff"/><circle cx="80" cy="45" r="5" fill="#ff8aa5" opacity=".7"/><path d="M82 41q4 4 8 0" stroke="#a03" stroke-width="2" fill="none"/><path class="tw" d="M44 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>';
+ const tail=`<path class="tail" d="M30 35 4 14v42z" fill="${d}"/>`;
+ if(t==1)return`<svg viewBox="0 0 100 70">${tail}<ellipse cx="58" cy="36" rx="38" ry="22" fill="${b}"/><path d="M40 16q0 20 0 40M52 15q0 22 0 42" stroke="${d}" stroke-width="5" opacity=".5"/><ellipse cx="62" cy="47" rx="22" ry="9" fill="#fff6d6"/>${eye}</svg>`;
+ if(t==2)return`<svg viewBox="0 0 100 70">${tail}<circle cx="58" cy="38" r="30" fill="${b}"/><circle cx="46" cy="14" r="8" fill="#e53935"/><circle cx="56" cy="10" r="9" fill="#ef5350"/><circle cx="66" cy="14" r="8" fill="#e53935"/><ellipse cx="62" cy="50" rx="20" ry="10" fill="#fff6d6"/>${eye}</svg>`;
+ return`<svg viewBox="0 0 100 70">${tail}<ellipse cx="58" cy="36" rx="36" ry="28" fill="${b}"/><ellipse cx="60" cy="48" rx="24" ry="14" fill="#fff6d6"/><path d="M48 10q8-8 18 0z" fill="${d}"/>${eye}</svg>`}
+const panda=(s=80)=>`<svg width="${s}" viewBox="0 0 80 80"><circle cx="17" cy="24" r="11" fill="#2b2b2b"/><circle cx="63" cy="24" r="11" fill="#2b2b2b"/><circle cx="40" cy="46" r="30" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><ellipse cx="27" cy="44" rx="9" ry="11" fill="#2b2b2b" transform="rotate(20 27 44)"/><ellipse cx="53" cy="44" rx="9" ry="11" fill="#2b2b2b" transform="rotate(-20 53 44)"/><circle cx="28" cy="43" r="4.500" fill="#fff"/><circle cx="52" cy="43" r="4.500" fill="#fff"/><circle cx="29" cy="43.500" r="2.800" fill="#222"/><circle cx="53" cy="43.500" r="2.800" fill="#222"/><circle cx="30" cy="42.500" r="1" fill="#fff"/><circle cx="54" cy="42.500" r="1" fill="#fff"/><ellipse cx="40" cy="54" rx="4.500" ry="3.200" fill="#222"/><path d="M33 59q7 7 14 0" stroke="#222" stroke-width="2" fill="#ff8a80"/><circle cx="19" cy="55" r="5" fill="#ffb3c1" opacity=".8"/><circle cx="61" cy="55" r="5" fill="#ffb3c1" opacity=".8"/><path d="M13 26Q40-6 67 26Q40 19 13 26z" fill="#ef5350" stroke="#b71c1c" stroke-width="1.500"/><rect x="13" y="24" width="54" height="5" rx="2.500" fill="#fff"/></svg>`;
+const boatSVG=(s=120)=>`<svg width="${s}" viewBox="0 0 130 100"><g transform="translate(34 0)">${panda(62).replace('width="62"','width="62"')}</g><rect x="52" y="52" width="30" height="16" rx="4" fill="#ffb74d"/><path d="M8 62h114l-18 32H26z" fill="#ef5350"/><path d="M8 62h114l-4 8H12z" fill="#fff"/><circle cx="40" cy="80" r="5" fill="#fff" stroke="#b71c1c" stroke-width="2"/><circle cx="65" cy="80" r="5" fill="#fff" stroke="#b71c1c" stroke-width="2"/><circle cx="90" cy="80" r="5" fill="#fff" stroke="#b71c1c" stroke-width="2"/><path d="M104 56 128 40" stroke="#6d4c41" stroke-width="3" stroke-linecap="round"/></svg>`;
+$('hb').innerHTML=boatSVG(230);$('boat').innerHTML=boatSVG(110);
+/* ---- materi ---- */
+const M=[
+["Bentuk Umum & Derajat","<p>Suku banyak (polinomial) berbentuk <b>P(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀</b>, dengan pangkat <b>bilangan cacah</b> dan aₙ ≠ 0.</p><ul><li>aₙ = koefisien utama</li><li>a₀ = suku tetap (konstanta)</li><li>n = derajat</li></ul><p>Contoh: 3x⁵ − 2x³ + x − 7 → derajat 5, koefisien utama 3, konstanta −7.</p><p>Bukan polinomial: x⁻², √x, 1/x (pangkat bukan bilangan cacah).</p>"],
+["Nilai Suku Banyak","<p><b>Substitusi:</b> P(x)=x³−2x²+3x−4 → P(2)=8−8+6−4=<b>2</b>.</p><p><b>Horner</b> (k=2):</p><table><tr><td>k=2</td><td>1</td><td>−2</td><td>3</td><td>−4</td></tr><tr><td></td><td></td><td>2</td><td>0</td><td>6</td></tr><tr><th></th><th>1</th><th>0</th><th>3</th><th>2</th></tr></table><p>Angka kanan-bawah = P(2) = 2. Caranya: turunkan, kalikan k, jumlahkan, ulangi.</p>"],
+["Kesamaan Suku Banyak","<p>A(x) ≡ B(x) jika <b>derajatnya sama</b> dan <b>koefisien suku sejenis sama</b>.</p><p>Contoh: x² + ax + 3 ≡ x² + 5x + b → a = 5, b = 3.</p>"],
+["Penjumlahan, Pengurangan & Perkalian","<ul><li>Jumlah/kurang: operasikan suku sejenis. Derajat ≤ maks(m, n).</li><li>Perkalian: distributif. Derajat = m + n.</li></ul><p>Contoh: (x+2)(x²−x+3) = x³ − x² + 3x + 2x² − 2x + 6 = x³ + x² + x + 6 (derajat 3 = 1+2).</p>"],
+["Pembagian Cara Bersusun","<p>Algoritma: <b>P(x) = H(x)·G(x) + S(x)</b>, dengan derajat S &lt; derajat G.</p><p>Langkah: bagi suku pertama P dengan suku pertama pembagi → tulis di hasil bagi → kalikan ke pembagi → kurangkan → ulangi sampai derajat sisa lebih kecil dari pembagi.</p><p>Contoh: (x²+5x+6):(x+2) → hasil bagi x+3, sisa 0.</p>"],
+["Pembagian Skema Horner","<p><b>Pembagi (x − k):</b> pakai k pada Horner; angka terakhir = sisa, angka lainnya = koefisien hasil bagi.</p><p><b>Pembagi (ax + b):</b> pakai k = −b/a. Hasil bagi sebenarnya = hasil Horner ÷ a. Sisa tetap.</p><p>Contoh: x³+2x²−5x+1 dibagi (x−2), k=2: 1, 4, 3 | 7 → hasil x²+4x+3, sisa 7.</p>"],
+["Teorema Sisa","<p>P(x) dibagi (x − k) → sisa = <b>P(k)</b>.</p><p>P(x) dibagi (ax + b) → sisa = <b>P(−b/a)</b>.</p><p>Contoh: P(x)=x³+3x²−4x+5 dibagi (x−1): sisa = P(1) = 5.</p>"],
+["Teorema Faktor","<p>(x − k) faktor dari P(x) ⇔ <b>P(k) = 0</b> (sisa nol).</p><p>Contoh: x³−6x²+11x−6, P(1)=0 → (x−1) faktornya.</p><p>Faktor lain dicari dengan Horner, lalu memfaktorkan hasil baginya.</p>"],
+["Akar Rasional & Vieta","<p>Akar rasional p/q: p pembagi a₀, q pembagi aₙ.</p><p><b>Vieta</b> untuk ax³+bx²+cx+d=0:</p><ul><li>x₁+x₂+x₃ = −b/a</li><li>x₁x₂+x₁x₃+x₂x₃ = c/a</li><li>x₁x₂x₃ = −d/a</li></ul><p>Kuadrat: x₁+x₂ = −b/a, x₁x₂ = c/a.</p>"]];
+$('tabs').innerHTML=M.map((m,i)=>`<button onclick="tab(${i})">${i+1}</button>`).join('');
+function tab(i){[...$('tabs').children].forEach((b,j)=>b.classList.toggle('on',i==j));$('mc').innerHTML=`<h3>Materi ${i+1}: ${M[i][0]}</h3>`+M[i][1]}
+/* ---- soal: [bab, soal, benar, [4 salah], pembahasan] ---- */
+const Q=[
+[1,"Derajat dan koefisien utama dari P(x) = 3x⁵ − 2x³ + x − 7 adalah …","5 dan 3",["3 dan 5","5 dan −7","7 dan 3","3 dan −2"],"Pangkat tertinggi 5 = derajat; koefisiennya 3 = koefisien utama."],
+[1,"Manakah yang merupakan suku banyak?","4x⁴ − 3x + 2",["x² + 1/x","2x³ − √x","x⁻² + 3","5/x + 1"],"Suku banyak harus berpangkat bilangan cacah."],
+[1,"Koefisien x² dan suku tetap dari P(x) = 4x³ − x² + 6 adalah …","−1 dan 6",["1 dan 6","−1 dan 4","4 dan 6","−1 dan 3"],"Suku −x² berkoefisien −1, dan suku tetapnya 6."],
+[2,"Jika P(x) = x³ − 2x² + 3x − 4, maka P(2) = …","2",["0","4","−2","6"],"8 − 8 + 6 − 4 = 2."],
+[2,"Nilai P(x) = 2x³ + x² − 5x + 3 untuk x = −1 adalah …","7",["5","1","−3","9"],"−2 + 1 + 5 + 3 = 7."],
+[2,"Dengan skema Horner, nilai P(x) = x⁴ − 3x² + 2x − 1 untuk x = 2 adalah …","7",["5","9","−1","11"],"Horner k=2: 1, 2, 1, 4 | 7."],
+[3,"Jika x² + ax + 3 ≡ x² + 5x + b, maka a + b = …","8",["2","15","5","3"],"a = 5, b = 3 → a + b = 8."],
+[3,"Jika px² + 4x − q ≡ 3x² + 4x − 6, maka p + q = …","9",["3","6","−3","12"],"p = 3, −q = −6 → q = 6; p + q = 9."],
+[3,"Jika ax² + (b − 2)x + 4 ≡ 2x² + 5x + c, maka a + b + c = …","13",["11","9","7","15"],"a = 2; b − 2 = 5 → b = 7; c = 4. Jumlah 13."],
+[4,"Hasil (x²+2x−1) + (3x²−x+4) adalah …","4x² + x + 3",["4x² + 3x + 3","2x² + x + 3","4x² + x − 5","3x² + x + 3"],"Jumlahkan suku sejenis: 4x² + x + 3."],
+[4,"Hasil (x + 2)(x² − x + 3) adalah …","x³ + x² + x + 6",["x³ − x² + x + 6","x³ + x² − x + 6","x³ + 3x² + x + 6","x³ + x² + x − 6"],"x³ − x² + 3x + 2x² − 2x + 6 = x³ + x² + x + 6."],
+[4,"Hasil (3x² + 2x + 1) − (x² − 5x + 4) adalah …","2x² + 7x − 3",["2x² − 3x − 3","4x² − 3x + 5","2x² + 7x + 5","2x² + 7x − 5"],"3x²−x² = 2x²; 2x+5x = 7x; 1−4 = −3."],
+[5,"Hasil bagi dan sisa x³ + 2x² − 5x + 1 dibagi (x − 2) adalah …","x² + 4x + 3, sisa 7",["x² + 4x + 3, sisa −7","x² + 2x − 1, sisa 3","x² + 4x − 3, sisa 7","x² + 3x + 4, sisa 1"],"Horner k=2: 1, 4, 3 | 7."],
+[5,"Hasil bagi dan sisa 2x³ − 3x² + x − 4 dibagi (x + 1) adalah …","2x² − 5x + 6, sisa −10",["2x² − 5x + 6, sisa 10","2x² + 5x + 6, sisa −10","2x² − x + 2, sisa −6","2x² − 5x − 6, sisa 2"],"Horner k=−1: 2, −5, 6 | −10."],
+[5,"Hasil bagi dan sisa (x² + 3x + 5) dibagi (x + 1) adalah …","x + 2, sisa 3",["x + 2, sisa −3","x + 3, sisa 2","x − 2, sisa 3","x + 1, sisa 4"],"x² + 3x + 5 = (x+1)(x+2) + 3."],
+[6,"Hasil bagi 4x³ + 2x² − 6x + 5 oleh (2x − 1) adalah …","2x² + 2x − 2",["4x² + 4x − 4","2x² + 2x + 2","4x² + 2x − 6","2x² − 2x − 2"],"k = ½: 4, 4, −4 | 3. Hasil dibagi a=2 → 2x² + 2x − 2, sisa 3."],
+[6,"Hasil bagi dan sisa 3x³ − 5x² + 2x − 8 dibagi (x − 2) adalah …","3x² + x + 4, sisa 0",["3x² + x + 4, sisa 8","3x² − x + 4, sisa 0","3x² + 11x + 24, sisa 40","3x² + x − 4, sisa −16"],"Horner k=2: 3, 1, 4 | 0."],
+[6,"Hasil bagi dan sisa 2x³ + 3x² − x + 4 dibagi (2x + 1) adalah …","x² + x − 1, sisa 5",["2x² + 2x − 2, sisa 5","x² + x − 1, sisa −5","x² + x + 1, sisa 5","x² − x − 1, sisa 3"],"k = −½: 2, 2, −2 | 5. Hasil dibagi 2 → x² + x − 1, sisa 5."],
+[7,"Sisa pembagian x³ + 3x² − 4x + 5 oleh (x − 1) adalah …","5",["3","0","−5","7"],"P(1) = 1 + 3 − 4 + 5 = 5."],
+[7,"Jika 2x³ − x² + 3x + k dibagi (x + 1) bersisa 4, maka k = …","10",["−10","6","4","−6"],"P(−1) = −2 − 1 − 3 + k = 4 → k = 10."],
+[7,"Sisa pembagian x⁴ − 2x² + 3x + 1 oleh (x + 2) adalah …","3",["15","−3","1","7"],"P(−2) = 16 − 8 − 6 + 1 = 3."],
+[8,"Jika (x − 2) faktor dari x³ − x² + ax − 6, maka a = …","1",["−1","2","3","−3"],"P(2) = 8 − 4 + 2a − 6 = 0 → a = 1."],
+[8,"Faktor linear dari x³ − 6x² + 11x − 6 adalah …","x − 1",["x + 1","x − 4","x + 2","x − 5"],"P(1) = 1 − 6 + 11 − 6 = 0."],
+[8,"Jika (x + 1) faktor dari x³ + mx² − x − 2, maka m = …","2",["−2","1","−1","3"],"P(−1) = −1 + m + 1 − 2 = 0 → m = 2."],
+[9,"Himpunan penyelesaian x³ − 2x² − 5x + 6 = 0 adalah …","{−2, 1, 3}",["{−3, −1, 2}","{−2, −1, 3}","{1, 2, 3}","{−3, 1, 2}"],"P(1)=P(3)=P(−2)=0."],
+[9,"Hasil kali akar-akar 2x³ − 8x² + 3x + 10 = 0 adalah …","−5",["5","4","−4","10"],"x₁x₂x₃ = −d/a = −10/2 = −5."],
+[9,"Himpunan penyelesaian 2x³ − 3x² − 3x + 2 = 0 adalah …","{−1, 1/2, 2}",["{−2, −1/2, 1}","{−1, 1, 2}","{−2, 1/2, 1}","{−1, 2, 1/3}"],"P(−1)=P(1/2)=P(2)=0 (kandidat p/q: ±1, ±2, ±1/2)."]];
+/* ---- bengkel ---- */
+let coins=10,bait=0,gold=0,stirN=0,rodN=0,sel=0;
+function bk(){$('bc').textContent=coins;$('bb').textContent=bait;$('bj').textContent=gold;$('pb').style.width=stirN/6*100+'%';
+ $('rod').innerHTML=['Batang','Roda','Kail'].map((t,i)=>`<button class="btn sm ${rodN>i?'o':''}" onclick="rodTap(${i})">${t}</button>`).join('');
+ $('chap').innerHTML=['Semua',...M.map((m,i)=>i+1)].map((c,i)=>`<button class="${sel==i?'on':''}" onclick="sel=${i};bk()">${c}</button>`).join('')}
+function stir(){if(stirN==0&&coins<3)return sfx('bad'),toast('Koin kurang!');if(stirN==0)coins-=3;stirN++;sfx('pop',stirN);$('bowl').classList.remove('st');void $('bowl').offsetWidth;$('bowl').classList.add('st');if(stirN>=6){stirN=0;bait++;sfx('good');toast('Umpan siap!')}bk()}
+function rodTap(i){if(i!=rodN)return;if(i==0){if(coins<5)return sfx('bad'),toast('Koin kurang!');coins-=5}rodN++;sfx('pop',rodN*2);if(rodN>=3){rodN=0;gold++;sfx('good');toast('Joran Emas jadi!')}bk()}
+/* ---- game: per bab 3 soal & 3 nyawa ---- */
+let chaps=[],ci=0,qs=[],qi=0,hearts=3,score=0,cs=0,cur,busy,got=[],ex=0;
+function startGame(){chaps=sel==0?[1,2,3,4,5,6,7,8,9]:[sel];ci=0;score=0;go('game');startMusic();bubbles();startChap()}
+function startChap(){const b=chaps[ci];qs=Q.map((q,i)=>({q,i})).filter(o=>o.q[0]==b);qi=0;hearts=3+gold;gold=0;cs=0;hud();
+ sheet(`<h2>Bab ${b}</h2><h3>${M[b-1][0]}</h3><p>3 soal &bull; ${ic('heart')}${hearts} nyawa</p><button class="btn o" onclick="closeS();next()">Mulai Memancing</button>`)}
+function hud(){$('hh').innerHTML=ic('heart').repeat(Math.max(hearts,0))||'&ndash;';$('hc').innerHTML=ic('coin')+coins;$('hs').innerHTML=ic('fish')+score;$('hb2').innerHTML=ic('bait')+bait;$('hq').textContent='Bab '+chaps[ci]+' · '+Math.min(qi+1,3)+'/3'}
+function bubbles(){const s=$('sea');s.querySelectorAll('.bub,.ray').forEach(e=>e.remove());for(let i=0;i<14;i++){const e=document.createElement('span'),z=6+Math.random()*12;e.className='bub';e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s`;s.appendChild(e)}
+ for(let i=0;i<4;i++){const r=document.createElement('div');r.className='ray';r.style.cssText=`left:${i*28+Math.random()*10}%;animation-delay:-${i*1.3}s`;s.appendChild(r)}}
+function next(){if(qi>=qs.length||hearts<=0)return chapEnd();busy=false;const o=qs[qi],q=o.q;cur={o,opts:[q[2],...q[3]].sort(()=>Math.random()-.5)};
+ $('board').innerHTML=`<small>Bab ${q[0]} &bull; ${M[q[0]-1][0]}</small>${q[1]}`;hud();$('line').style.width=0;
+ const sea=$('sea');sea.querySelectorAll('.lane').forEach(e=>e.remove());const W=sea.clientWidth;
+ cur.opts.forEach((t,i)=>{const L=document.createElement('div');L.className='lane';L.style.top=(34+i*76)+'px';
+  const hue=(o.i*37+i*80)%360,T=7+Math.random()*5;
+  L.innerHTML=`<div class="fish" style="--d:${Math.max(W-145,40)}px;--t2:${T}s;animation-delay:-${Math.random()*T}s"><div class="pl"><b>${'ABCDE'[i]}</b><span>${t}</span></div>${fish(hue,i+o.i)}</div>`;
+  L.firstChild.onclick=()=>pick(i,L.firstChild);sea.appendChild(L)})}
+function useBait(){if(bait<1||busy)return toast(bait<1?'Umpan habis, buat di Bengkel':'');[...$('sea').querySelectorAll('.fish')].map((e,i)=>[e,i]).filter(([e,i])=>cur.opts[i]!=cur.o.q[2]).sort(()=>Math.random()-.5).slice(0,2).forEach(([e])=>e.classList.add('x'));bait--;sfx('pop',8);hud()}
+function pick(i,el){if(busy)return;busy=true;sfx('cast');const s=$('sea').getBoundingClientRect(),f=el.getBoundingClientRect(),x1=100,y1=34,x2=f.left-s.left+70,y2=f.top-s.top+60,dx=x2-x1,dy=y2-y1,l=$('line');
+ l.style.left=x1+'px';l.style.top=y1+'px';l.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;l.style.width=Math.hypot(dx,dy)+'px';
+ setTimeout(()=>cur.opts[i]==cur.o.q[2]?good(el):bad(),550)}
+function good(el){sfx('good');el.classList.add('gone');score++;cs++;coins+=3;if(!got.includes(cur.o.i))got.push(cur.o.i);try{localStorage.setItem('pfa2',JSON.stringify(got))}catch(e){}hud();
+ setTimeout(()=>sheet(`<h2>Tangkapan Hebat!</h2><div style="width:100px;margin:auto">${fish((cur.o.i*37)%360,cur.o.i)}</div><p><b>${names[cur.o.i]}</b> masuk Buku Koleksi! +3 ${ic('coin')}</p><p>${cur.o.q[4]}</p><button class="btn o" onclick="closeS();qi++;next()">Lanjut &rsaquo;</button>`),700)}
+function bad(){sfx('bad');hearts--;hud();sheet(`<h2>Ikannya lepas!</h2><p>Jawaban benar: <b>${cur.o.q[2]}</b></p><p>${cur.o.q[4]}</p><button class="btn" onclick="closeS();qi++;next()">Lanjut &rsaquo;</button>`)}
+function sheet(h){$('sc').innerHTML=h;$('sheet').classList.add('on')}function closeS(){$('sheet').classList.remove('on')}
+function chapEnd(){const dead=hearts<=0,last=ci>=chaps.length-1,st=ic('star',34).repeat(cs)||'';let b=`<h2>${dead?'Nyawa Habis':'Bab '+chaps[ci]+' Selesai!'}</h2><div>${st}</div><p>Ikan tertangkap: <b>${cs}/3</b></p>`;
+ if(dead)b+=`<button class="btn r" onclick="closeS();startChap()">Ulangi Bab ${chaps[ci]}</button>`;
+ if(!last)b+=`<button class="btn ${dead?'':'o'}" onclick="closeS();ci++;startChap()">${dead?'Lewati ke':'Lanjut ke'} Bab ${chaps[ci+1]} (nyawa mulai 3)</button>`;
+ else b+=`<p>Total ikan: <b>${score}/${chaps.length*3}</b> &bull; Koin: ${coins}</p><button class="btn o" onclick="closeS();go('koleksi');drawBook()">Lihat Koleksi</button>`;
+ b+=`<button class="btn" onclick="closeS();go('home')">Dermaga</button>`;sheet(b)}
+/* ---- koleksi ---- */
+try{got=JSON.parse(localStorage.getItem('pfa2')||'[]')}catch(e){}
+function drawBook(){$('kc').textContent=`Terkumpul ${got.length}/${names.length} ikan`;$('book').innerHTML=names.map((n,i)=>`<div class="st ${got.includes(i)?'':'lock'}">${fish((i*37)%360,i)}<br>${got.includes(i)?n:'???'}</div>`).join('')}
+/* ---- audio ---- */
+let ac,mst,mOn=false,tmr,step=0,nt=0;
+const mf=n=>440*Math.pow(2,(n-69)/12);
+function bus(){if(mst)return;ac=new(window.AudioContext||window.webkitAudioContext)();mst=ac.createGain();mst.gain.value=.9;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;const dl=ac.createDelay();dl.delayTime.value=.32;const fb=ac.createGain();fb.gain.value=.3;const wet=ac.createGain();wet.gain.value=.25;mst.connect(lp);lp.connect(ac.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(ac.destination)}
+function note(m,t,d,v,ty='triangle'){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=mf(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(mst);o.start(t);o.stop(t+d+.05)}
+function hat(t,v){const b=ac.createBuffer(1,2205,44100),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=ac.createBufferSource(),g=ac.createGain(),h=ac.createBiquadFilter();h.type='highpass';h.frequency.value=6000;s.buffer=b;g.gain.value=v;s.connect(h);h.connect(g);g.connect(mst);s.start(t)}
+const CH=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],BS=[36,33,29,31],
+ML=[[76,0,72,76,79,0,76,0],[81,0,79,76,72,0,76,0],[77,0,81,77,72,0,74,0],[74,0,79,74,71,0,74,67],[79,0,76,79,84,0,81,79],[81,0,77,81,79,0,76,0],[77,0,74,77,81,0,77,74],[71,74,79,0,74,71,67,0]];
+function sched(){while(nt<ac.currentTime+.4){const bar=Math.floor(step/8)%8,s=step%8,c=CH[bar%4],sh=nt;
+ note(c[[0,1,2,1,0,1,2,1][s]]+12*(s%4==3?1:0),sh,.5,.045);
+ if(s==0||s==4)note(BS[bar%4],sh,.7,.12,'sine');if(s==0)note(BS[bar%4]+12,sh+.0,.3,.03,'sine');
+ if(s%2)hat(sh,.035);
+ const m=ML[bar][s];if(m)note(m,sh,.55,.05,'sine');
+ if(s==6&&Math.random()<.4)note(c[2]+24,sh,.8,.025,'sine');
+ nt+=.3;step++}}
+function startMusic(){if(mOn)return;try{bus();ac.resume();mOn=true;nt=ac.currentTime+.1;tmr=setInterval(sched,120);$('mus').textContent='Musik: Nyala'}catch(e){}}
+function toggleMusic(){if(mOn){clearInterval(tmr);mOn=false;$('mus').textContent='Musik: Mati'}else startMusic()}
+function sfx(k,n=0){try{bus();ac.resume();const t=ac.currentTime;
+ if(k=='good')[72,76,79,84].forEach((m,i)=>note(m,t+i*.07,.3,.12,'triangle'));
+ else if(k=='bad')[64,60,55].forEach((m,i)=>note(m,t+i*.12,.25,.12,'sine'));
+ else if(k=='cast'){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(200,t+.4);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g);g.connect(mst);o.start(t);o.stop(t+.45)}
+ else note(60+n*2,t,.18,.15,'sine')}catch(e){}}
+</script></body></html>
